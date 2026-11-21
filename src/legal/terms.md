@@ -2,7 +2,7 @@
 
 **Effective date:** October 18, 2026
 
-**Last updated:** November 1, 2026
+**Last updated:** November 21, 2026
 
 These terms are the agreement between you and Saluxly, Inc. for using Saluxly. The summary below is only a guide. The full terms are what apply.
 
@@ -48,7 +48,7 @@ We keep improving Saluxly, so its features, limits and catalog change over time.
 - **Signing in.** You need an account, created with Apple, Google or your email address. Saluxly does not use passwords. Keep your email account and your device secure, because anyone who controls them can get into your Saluxly account.
 - **One account per person.** Your account is for you alone. Do not share it, and do not create more than one account to get around the limits in Section 5.
 - **Accurate profile.** Choose the profession and specialties that really describe you. Your feed depends on them.
-- **Your highlights and notes.** Highlights and notes you create are stored on our servers so that they are available on all your devices. They remain yours; we do not publish them or use them to train models. They are deleted when you delete your account.
+- **Your highlights and notes.** Highlights and notes you create in the web app are stored on our servers; those you create in the mobile apps are stored on your device. They remain yours; we do not publish them or use them to train models. Those stored on our servers are deleted when you delete your account.
 - **Deleting your account.** You can delete your account at any time under Profile › Delete account. If you have already uninstalled the app, follow the steps at saluxly.com/support.html#delete or write to contact@saluxly.com. Deletion is permanent. It does not cancel a subscription: cancel a purchase made through Apple or Google first in your store account settings, and a web purchase in your customer portal (Section 5).
 
 ## 5. Free plan, subscriptions and billing
@@ -56,6 +56,7 @@ We keep improving Saluxly, so its features, limits and catalog change over time.
 ### Free plan
 
 - **What it includes.** You can use Saluxly at no cost, with daily limits. The app shows the current limits. At the date of these terms they are 3 new articles, 3 new searches and a feed of 30 articles per day. Limits reset at midnight in your local time. Opening an article you have already opened does not count again, and repeating a search you already made today does not count again. Articles that open on other sites count toward your daily feed but not toward the 3 daily articles.
+- **Downloads.** To prevent abuse, we also cap how many article files an account can download per day, on every plan. Ordinary reading does not reach this cap.
 - **Changes to limits.** We may change the free plan's limits. If we reduce them significantly, we will tell you in the app beforehand.
 
 ### Subscriptions
@@ -106,7 +107,7 @@ Nothing in this section limits the rights that consumer law gives you where you 
 
 ## 8. Your notes, highlights and feedback
 
-**Your highlights and notes.** Highlights and notes you create are stored on our servers so that they are available on all your devices. They remain yours; we do not publish them or use them to train models. They are deleted when you delete your account.
+**Your highlights and notes.** Highlights and notes you create in the web app are stored on our servers; those you create in the mobile apps are stored on your device. They remain yours; we do not publish them or use them to train models. Those stored on our servers are deleted when you delete your account.
 
 **Feedback.** If you send us ideas or suggestions about Saluxly, you allow us to use them freely, without payment or any other obligation to you.
 
