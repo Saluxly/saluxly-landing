@@ -1,8 +1,8 @@
 # Saluxly Privacy Policy
 
-**Effective date:** October 18, 2026
+**Effective date:** November 21, 2026
 
-**Last updated:** November 1, 2026
+**Last updated:** November 21, 2026
 
 Saluxly is an app for finding and reading published medical review articles. This policy explains what personal information Saluxly, Inc. collects when you use the Saluxly apps, the web application at app.saluxly.com and saluxly.com, how we use it, and the choices you have.
 
@@ -14,7 +14,7 @@ Saluxly is an app for finding and reading published medical review articles. Thi
 - **What we do not do.** We do not show ads, sell your information, share it for advertising or use it to train AI models. Saluxly contains no advertising or cross-app tracking tools.
 - **Who can see what you read.** No other user can. We keep only combined counts, such as how often an article is opened by people in the same specialty, that are not linked to anyone.
 - **Search and AI.** The text of each new search is sent to our AI provider so it can be understood in any language. It is sent without your name, email or account identifier. If the same text has been searched before, we reuse the stored interpretation instead.
-- **Highlights and notes.** Your highlights and notes are stored on our servers, linked to your account, so they sync across your devices. Offline copies of articles stay on your device.
+- **Highlights and notes.** Highlights and notes you make in the web app are stored on our servers, linked to your account. Those you make in the mobile apps are stored on your device. Offline copies of articles, a copy of your feed, your recent searches and the list of articles you have seen in your feed are kept on your device.
 - **Payments.** Apple or Google processes your payment in the apps, and Stripe processes it when you subscribe at app.saluxly.com through RevenueCat's checkout. We never receive your card details.
 - **Your control.** You can change your profile at any time and delete your account in the app under Profile › Delete account.
 - **Who Saluxly is for.** Healthcare professionals and students aged 18 or older. Saluxly is not designed to hold patient information, so never enter any.
@@ -39,12 +39,12 @@ We collect only what we need to run and improve Saluxly. The table shows each ki
 | --- | --- | --- |
 | Account | Your email address; an account identifier from Apple or Google if you sign in with them; the date you created your account and the date you last used Saluxly; if you signed in with Apple, a token Apple gives us so we can disconnect your Apple account when you delete yours | You, Apple or Google |
 | Profile and settings | Profession, up to three specialties, training level, feed mix, language, appearance, notification choice and your device's time zone | You and your device |
-| Opened and saved articles | The articles you open and the date you first opened each one. The articles you save. The articles placed in your feed today. How many articles and searches you have used today. | Your use of the app |
+| Opened and saved articles | The articles you open and the date you first opened each one. The articles you save. The articles placed in your feed today. The articles shown as large cards in your feed in the last 14 days, so they are not repeated. How many articles and searches you have used today. | Your use of the app |
 | Searches | The text of your searches | You |
-| Highlights and notes | The page, the highlighted text, your note and timestamps, linked to your account | You |
+| Highlights and notes | For highlights and notes made in the web app: the page, the highlighted text, your note and timestamps, linked to your account. Those made in the mobile apps stay on your device. | You |
 | Subscription | Plan, status, whether you are in a free trial, purchase and renewal dates, the store you bought from and transaction identifiers | Apple, Google or, for web purchases, Stripe, through RevenueCat |
 | Installation identifier | A random identifier assigned to each installation of the app or browser you use, sent with search requests | The app or your browser |
-| Device and technical data | Push notification token; app version and operating system version (sent in the standard request header); IP address; and the date and time of requests | Your device |
+| Device and technical data | Push notification token; app version and operating system version (sent in the standard request header); IP address; and the date and time of requests. To prevent abuse we also count how many article files your account downloads each day; the count does not record which ones. | Your device |
 | Messages | What you write when you contact us, and your email address | You |
 | Website visits | IP address, browser type and pages requested on saluxly.com. GitHub, which hosts the site, receives these; we do not see them (Section 6). | Your browser |
 
@@ -54,11 +54,21 @@ Apple and Google also give app developers combined statistics, such as download 
 
 ### Highlights and notes
 
-When you highlight text or write a note, we store it on our servers (the page, the highlighted text, your note and timestamps) linked to your account, so it syncs across your devices. We do not analyze these for advertising or share them with third parties. They are deleted together with your account.
+When you highlight text or write a note in the web app, we store it on our servers (the page, the highlighted text, your note and timestamps) linked to your account, so it is there wherever you sign in to the web app. When you do so in the mobile apps, it is stored on your device and is not uploaded. We do not analyze highlights or notes for advertising or share them with third parties. Those on our servers are deleted together with your account; those on your device stay there until you remove them or uninstall the app.
 
 ### Information that stays on your device
 
-Your reading position in each article and the articles you save for offline reading are stored on your device. So is the count the app keeps of how many PubMed Central files you have opened in the last hour, which is used only to pace openings, as our Terms explain. None of this is uploaded to our servers.
+To open quickly and, in the mobile apps, to work without a connection, Saluxly keeps the following on your device (in the web app, in your browser's storage).
+
+- **A copy of your feed.** The cards of your most recent feed (titles, journals and first-page images), for up to a week, so there is something to show when the app opens.
+- **Downloaded articles (mobile apps).** The PDF files of the articles you save and of the articles you open. When your device is on Wi-Fi, the app also downloads by itself your saved articles and the first articles of your feed, so they are ready to read offline. The downloads the app starts by itself never use mobile data and do not run while your device's data-saving or battery-saving mode is on. Articles you have not saved take up at most 300 MB: the ones used longest ago are removed first. Saved articles stay until you remove them from Saved or sign out.
+- **Your recent searches.** The last few searches you made, shown when you start a new search.
+- **The articles of your feed you have already seen.** A list of the articles whose cards were on your screen in the last fourteen days, so your feed brings you articles you have not seen. The list is kept on your device. When the app asks for your feed it sends the most recent part of that list with the request, so that our servers leave those articles out; our servers use it only to answer that request and do not store it or write it to their logs.
+- **Your reading position** in each article, and the count the app keeps of how many PubMed Central files you have opened in the last hour, which is used only to pace openings, as our Terms explain.
+
+Our servers do not store these copies. What our servers do keep about your account, such as today's feed list and your searches, is listed in the table above and in Section 8. There is one exception: if you turn on the reminder to continue an article, the app sends us that saved article and the page you were on, so the notification can name them (Section 4).
+
+Signing out removes the copy of your feed, your recent searches, the list of articles seen in your feed and the downloaded articles from the device. In the mobile apps, your reading positions, highlights and notes stay on the device; in the web app, signing out also removes your reading positions from the browser. In the mobile apps you can also free the space taken by articles you have not saved under Profile › Storage, or remove everything by uninstalling the app; in the web app, clearing your browser data removes everything.
 
 ### Installation identifier and usage events
 
@@ -68,7 +78,7 @@ Your reading position in each article and the articles you save for offline read
 
 ### Browser storage (web app)
 
-The web app stores your session token, display preferences (text size, appearance, panel state) and a copy of your installation identifier in your browser's local storage. We do not use advertising or tracking cookies. Clearing your browser data signs you out.
+The web app stores your session token, display preferences (text size, appearance, panel state) and a copy of your installation identifier in your browser's local storage. It also keeps there a copy of your most recent feed, your recent searches and the list of articles you have seen in your feed, so the app opens quickly and your feed brings you articles you have not seen; all three are removed when you sign out. We do not use advertising or tracking cookies. Clearing your browser data signs you out.
 
 ### Information we do not collect
 
@@ -95,7 +105,7 @@ We use personal information only for the purposes below. Where the law requires 
 | Purpose | Information used | Legal basis |
 | --- | --- | --- |
 | Create your account, sign you in and keep it secure | Account; device and technical data | Performing our contract with you |
-| Choose and order the articles in your feed and search results | Profile; opened and saved articles; searches | Performing our contract with you |
+| Choose and order the articles in your feed and search results | Profile; opened and saved articles; the articles already shown in your feed; searches | Performing our contract with you |
 | Apply the free plan's daily limits and prevent their abuse | Opened and saved articles; account | Performing our contract with you; our legitimate interest in preventing abuse |
 | Confirm your subscription or free trial and restore purchases | Subscription; account | Performing our contract with you |
 | Send notifications about new articles, or to pick up an article you were reading, at most once a week, if you turn them on | Push notification token; profile; time zone; the article and page you were reading | Your consent |
@@ -111,7 +121,7 @@ We do not use your information for advertising. We will not send you marketing e
 
 ## 5. Personalization, statistics and AI
 
-**Your feed is chosen automatically.** Saluxly selects and orders articles using your profile, the articles you have already opened, and each article's characteristics (such as topic, relevance, journal and date). You can change your profession, specialties and feed mix at any time under Profile, and your feed changes with them.
+**Your feed is chosen automatically.** Saluxly selects and orders articles using your profile, the articles you have already opened or seen in your feed, and each article's characteristics (such as topic, relevance, journal and date). You can change your profession, specialties and feed mix at any time under Profile, and your feed changes with them.
 
 **Combined statistics are not linked to you.** We count how often each article is opened, grouped by profession, specialty and week. The counts do not record who did what, and no one, including other users, can see your reading activity through them. We do not publish statistics about groups small enough to single anyone out. Because the counts are not linked to you, they cannot be traced back to you or undone.
 
@@ -173,15 +183,16 @@ We keep personal information only as long as we need it for the purposes in Sect
 | Information | How long we keep it |
 | --- | --- |
 | Account, profile and settings | Until you delete your account. If you do not use Saluxly for three years and have no active subscription, we delete your account after emailing you first. |
-| Opened and saved articles, reading progress, highlights and notes | Until your account is deleted |
+| Opened and saved articles, reading progress, highlights and notes | Until your account is deleted. Highlights and notes made in the mobile apps are stored on your device, not on our servers: they stay there until you remove them or uninstall the app. |
 | Today's feed list and daily counts | Deleted within 7 days |
+| The large cards shown in your feed | Deleted within 14 days |
 | Search text linked to your account, and the installation identifier kept with it | Linked for 7 days, then anonymized |
 | Sign-in codes sent by email | Deleted within one day |
 | Search cache, not linked to any account | Up to 12 months after a search was last used |
 | Search text held by our AI provider | Normally up to 30 days; longer only if flagged by the provider's safety systems or required by law |
 | Subscription records | Until your account is deleted. RevenueCat and Stripe keep transaction records as required by law (typically 7–10 years for tax purposes). |
 | Push notification token | Until you turn notifications off, sign out or delete your account, or until Apple or Google reports that it is no longer valid |
-| Server access logs | Six months. Our servers keep access logs with the IP address, date and time, request path and response status for six months, as required by Brazilian law (Marco Civil da Internet, art. 15), for security and troubleshooting. Search terms and installation identifiers are not kept in these logs. |
+| Server access logs | Six months. Our servers keep access logs with the IP address, date and time, request path and response status for six months, as required by Brazilian law (Marco Civil da Internet, art. 15), for security and troubleshooting. Search terms and installation identifiers are not kept in these logs. The logs include the requests the app makes by itself, such as downloading articles for offline reading. |
 | Other technical logs | 30 days |
 | Encrypted database backups | Up to 30 days after the information is deleted from our live systems |
 | Messages you send us | Two years after our last reply |
@@ -210,7 +221,7 @@ Saluxly, Inc. is a Delaware corporation, and its team works from Mexico. Our ser
 - **Profile and feed.** Change your profession, specialties, training level, feed mix and language under Profile.
 - **Notifications.** Turn them on or off in the app under Profile, or in your device settings, at any time.
 - **Saved articles, notes and highlights.** Remove them whenever you like.
-- **Sign out.** Signing out removes your session from the device.
+- **Sign out.** Signing out removes your session from the device, together with the copy of your feed, your recent searches, the list of articles seen in your feed and the articles downloaded there.
 - **Delete your account.** Go to Profile › Delete account. If you have already uninstalled the app, follow the steps at saluxly.com/support.html#delete or write to contact@saluxly.com.
 
 ### Your rights

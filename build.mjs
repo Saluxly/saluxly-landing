@@ -294,6 +294,9 @@ sizes.push(['404.html', write('404.html', render(readFileSync(join(SRC, 'templat
 const legal = readFileSync(join(SRC, 'templates', 'legal.html'), 'utf8');
 for (const page of ['privacy', 'terms']) {
   const doc = markdown(readFileSync(join(SRC, 'legal', `${page}.md`), 'utf8'));
+  // A short note over the text, when it has just changed (src/legal/note.md; delete the file to drop it). On the site only: the app shows the text alone.
+  const notePath = join(SRC, 'legal', 'note.md');
+  doc.note = existsSync(notePath) ? inline(readFileSync(notePath, 'utf8').trim()) : '';
   sizes.push([`${page}.html`, write(`${page}.html`, render(legal, [pageData('en', page), { doc }]))]);
 }
 

@@ -10,6 +10,7 @@
     <p class="eyebrow">{{t.footer.legal}}</p>
     <h1 class="h2 h2--page">{{doc.title}}</h1>
     <p class="lead">{{{doc.effective}}}</p>
+    {{#if doc.note}}<p class="lead legal-note">{{{doc.note}}}</p>{{/if}}
   </div>
   <div class="wrap legal-inner">
     <nav class="legal-toc" aria-label="Contents">
