@@ -1,6 +1,6 @@
 # Saluxly Privacy Policy
 
-**Effective date:** October 18, 2026
+**Effective date:** November 21, 2026
 
 **Last updated:** November 21, 2026
 
@@ -68,7 +68,7 @@ To open quickly and, in the mobile apps, to work without a connection, Saluxly k
 
 Our servers do not store these copies. What our servers do keep about your account, such as today's feed list and your searches, is listed in the table above and in Section 8. There is one exception: if you turn on the reminder to continue an article, the app sends us that saved article and the page you were on, so the notification can name them (Section 4).
 
-Signing out removes the copy of your feed, your recent searches, the list of articles seen in your feed and the downloaded articles from the device. Your reading positions and, in the mobile apps, your highlights and notes stay there. In the mobile apps you can also free the space taken by articles you have not saved under Profile › Storage, or remove everything by uninstalling the app; in the web app, clearing your browser data removes everything.
+Signing out removes the copy of your feed, your recent searches, the list of articles seen in your feed and the downloaded articles from the device. In the mobile apps, your reading positions, highlights and notes stay on the device; in the web app, signing out also removes your reading positions from the browser. In the mobile apps you can also free the space taken by articles you have not saved under Profile › Storage, or remove everything by uninstalling the app; in the web app, clearing your browser data removes everything.
 
 ### Installation identifier and usage events
 

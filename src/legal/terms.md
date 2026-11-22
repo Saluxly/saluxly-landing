@@ -1,6 +1,6 @@
 # Saluxly Terms of Service
 
-**Effective date:** October 18, 2026
+**Effective date:** November 21, 2026
 
 **Last updated:** November 21, 2026
 
