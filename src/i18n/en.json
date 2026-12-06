@@ -2,7 +2,7 @@
   "lang": "en",
   "name": "English",
   "title": "Saluxly — Let the papers find you",
-  "description": "Saluxly reads PubMed for you and builds a daily feed of review articles for your specialty, with the original PDF inside the app. First on iPhone and iPad.",
+  "description": "Saluxly builds a daily feed of medical review articles for your specialty. Scroll, tap a paper and start reading. Free on iPhone, iPad, Android and the web.",
   "support_title": "Support — Saluxly",
   "support_description": "Help with Saluxly: subscriptions, restoring a purchase, articles that will not open, and how to delete your account.",
   "delete_title": "Delete your Saluxly account — Saluxly",
@@ -15,7 +15,6 @@
     "skip": "Skip to content",
     "home": "Saluxly home",
     "how": "How it works",
-    "product": "Product",
     "pricing": "Pricing",
     "faq": "Questions",
     "join": "Email us",
@@ -26,10 +25,11 @@
     "get": "Get the app"
   },
   "hero": {
-    "h1": "Let the papers find you.",
-    "lead": "Saluxly reads PubMed for you and builds a daily feed of review articles for your specialty, with the original PDF inside the app.",
+    "h1_a": "Let the papers",
+    "h1_b": "find you.",
+    "lead": "A daily feed of review articles, chosen for your specialty. Open one and read.",
+    "note_launched": "Free to start · 7-day free trial of Premium · No ads",
     "note": "Launching first on iPhone and iPad. Try it free for 7 days.",
-    "note_launched": "Try it free for 7 days.",
     "visual_alt": "The Saluxly feed on an iPhone, with the first page of a review article beside it."
   },
   "contact": {
@@ -43,131 +43,83 @@
     "qr": "Scan to install",
     "web": "Open web app"
   },
-  "claim": {
-    "h2": "PubMed adds more than a million new records a year. You need five.",
-    "rows": [
-      {
-        "title": "Review articles only, from the last five years.",
-        "text": "Systematic reviews, meta-analyses, guidelines and narrative reviews. No primary studies to sift through."
-      },
-      {
-        "title": "Journals that meet a quality bar.",
-        "text": "Indexed in MEDLINE or with an established citation record, ranked by impact within each specialty."
-      },
-      {
-        "title": "Chosen for your specialty and profession.",
-        "text": "Forty-plus specialties and six professions, in English, Spanish or Portuguese."
-      }
-    ]
-  },
   "how": {
-    "h2": "Three steps, then it runs on its own.",
+    "h2": "Three steps. That’s all.",
     "steps": [
       {
-        "title": "Choose your specialties",
-        "text": "One or several. Physicians, residents, students, dentists, nurses and dietitians each get a feed of their own."
+        "title": "Scroll your feed",
+        "text": "Review articles picked for your specialty, new every day."
       },
       {
-        "title": "Open the feed",
-        "text": "New review articles every day, ranked for you. Heart the ones you want to keep."
+        "title": "Tap a paper",
+        "text": "The one that catches your eye. Keep the others for later with a heart."
       },
       {
-        "title": "Read the paper",
-        "text": "The original PDF opens inside the app, with highlights and notes, and the article's details one tap away."
+        "title": "Start reading",
+        "text": "Highlight what matters, add notes, and pick up where you left off."
       }
     ],
-    "chips": {
-      "on": [
-        "Obstetrics",
-        "Neonatology"
-      ],
-      "off": [
-        "Cardiology",
-        "All medicine"
-      ]
-    },
-    "row": {
-      "title": "Fetal growth restriction: screening, diagnosis and timing of delivery",
-      "journal": "Journal of Clinical Medicine",
-      "meta": [
-        "Review",
-        "2025",
-        "16 pages"
-      ],
-      "saved": "Saved"
-    },
-    "aa": "Aa"
+    "rows": [
+      {
+        "title": "Fetal growth restriction: screening, diagnosis and timing of delivery",
+        "journal": "Journal of Clinical Medicine",
+        "meta": [
+          "Review",
+          "2025",
+          "16 pages"
+        ]
+      },
+      {
+        "title": "Cardiovascular risk after hypertensive disorders of pregnancy",
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "meta": [
+          "Review",
+          "2024",
+          "12 pages"
+        ]
+      }
+    ],
+    "saved": "Saved"
+  },
+  "ai": {
+    "h2": "Not another AI.",
+    "first": "ChatGPT, Claude and the others already answer questions well. Saluxly does the part that comes first: it puts the right paper in front of you.",
+    "then": "And then, if you want, tap AI and send it to the assistant you already use: for a summary, questions, a quiz, whatever you need.",
+    "button": "AI",
+    "asks": [
+      "Summarize it",
+      "Ask a question",
+      "Quiz me"
+    ]
   },
   "product": {
-    "h2": "Built for how doctors read.",
-    "lead": "Short on time and long on standards. Saluxly brings you the paper, not a link farm.",
+    "h2": "Built for how you read.",
+    "lead": "Short on time, long on standards.",
     "blocks": [
       {
         "screen": "feed",
         "title": "Chosen for you, not for advertisers.",
-        "text": "Every paper in your feed is there because of your specialties and what you read, never because someone paid for the spot. No ads, no sponsors, no pharma.",
+        "text": "Every paper in your feed is there because of your specialty and what you read. No ads, no sponsors.",
         "alt": "The feed screen: a list of review articles chosen for the reader's specialties."
       },
       {
         "screen": "reader",
-        "title": "The original paper, as the journal published it.",
-        "text": "Open-license papers (CC BY and CC0) open inside Saluxly in a native reader. Highlight, take notes and keep them offline. Everything else opens at PubMed Central or the journal’s site, clearly marked.",
-        "alt": "The reader screen: the original PDF of a paper with a highlighted passage."
-      },
-      {
-        "screen": "summary",
-        "title": "The essentials at a glance. Your AI one tap away.",
-        "text": "Aa shows what you need before you open the paper: review type, authors, journal, year, topics and the published abstract. AI sends the PDF to the AI assistant you already use, so you can ask questions or get a summary there. Saluxly itself never sends your reading to an AI.",
-        "alt": "The Aa sheet of an article: review type, authors, journal, year, pages, license, topics and the published abstract."
+        "title": "Read it your way.",
+        "text": "Highlight what matters, add notes, and pick up where you left off. Save a paper with a heart and it is there when you come back.",
+        "alt": "The reader screen: a paper with a highlighted passage."
       },
       {
         "screen": "search",
         "title": "Search that speaks medicine.",
-        "text": "Type in English, Spanish or Portuguese, with abbreviations or typos. Saluxly maps your words to medical subject headings and returns the reviews that are about your topic, not the ones that merely mention it.",
+        "text": "Type the way you talk, abbreviations and typos included. Saluxly understands the medicine behind your words and brings the reviews that are about your topic, not the ones that merely mention it.",
         "alt": "The search screen: the query “aspirina preeclampsia prevención” understood as three medical concepts, with the matching reviews."
-      }
-    ]
-  },
-  "sources": {
-    "h2": "Where every paper comes from.",
-    "lead": "The whole pipeline, with nothing hidden. Article data courtesy of the U.S. National Library of Medicine.",
-    "legend": "A solid page means the PDF is in the app. An outlined page means it opens at its source.",
-    "steps": [
-      {
-        "title": "Indexed in PubMed",
-        "text": "Review articles, systematic reviews, meta-analyses and guidelines published in the last five years."
-      },
-      {
-        "title": "Through a quality bar",
-        "text": "Journals indexed in MEDLINE or with an established citation record, ranked by impact within their specialty."
-      },
-      {
-        "title": "Checked for its license",
-        "text": "Papers with an open license (CC BY or CC0) are hosted and open inside the app. The rest open at PubMed Central or the journal’s own site."
-      },
-      {
-        "title": "Credited, always",
-        "text": "Every paper carries its authors, journal, year and license, with a link to the PubMed record."
       }
     ]
   },
   "practice": {
     "h2": "Made for the way you practice.",
-    "lead": "Six professions, forty-plus specialties, one app. Pick yours in the first minute and change it whenever you like.",
-    "rows": [
-      {
-        "title": "Physicians and residents",
-        "text": "Your specialties, plus the reviews from all of medicine that everyone should know."
-      },
-      {
-        "title": "Medical students",
-        "text": "The core topics of the clinical years, at the level of a rotation."
-      },
-      {
-        "title": "Dentists, nurses and dietitians",
-        "text": "A feed built from your own profession’s journals, not a filtered copy of the medical one."
-      }
-    ],
+    "lead": "Physicians, residents, students, dentists, nurses and dietitians. Forty-plus specialties. Pick yours in the first minute and change them whenever you like.",
+    "label": "Specialties",
     "specialties": [
       "Allergy & immunology",
       "Anesthesiology",
@@ -216,59 +168,42 @@
     "more_mobile": "and 26 more"
   },
   "pricing": {
-    "h2": "Try it free for 7 days.",
-    "lead": "Start a 7-day free trial on either plan; after that it renews at the plan price unless you cancel. Or stay on the free plan for as long as you like.",
-    "best": "Best value",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "sub": "No subscription needed",
-        "price": "$0"
-      },
-      "yearly": {
-        "name": "Yearly",
-        "sub": "$2.92 a month, billed once a year",
-        "price": "$34.99 a year"
-      },
-      "monthly": {
-        "name": "Monthly",
-        "sub": "Billed every month",
-        "price": "$4.99 a month"
-      }
+    "h2": "Start free. Go unlimited when you’re ready.",
+    "lead": "Every feature is in the free plan. Premium takes the daily limits away, and your first 7 days are free.",
+    "billing": {
+      "label": "Billing",
+      "yearly": "Yearly",
+      "monthly": "Monthly"
     },
-    "rows": [
-      {
-        "label": "Daily feed",
-        "free": "30 papers a day",
-        "yearly": "Endless",
-        "monthly": "Endless"
-      },
-      {
-        "label": "Articles you can open",
-        "free": "3 a day",
-        "yearly": "Unlimited",
-        "monthly": "Unlimited"
-      },
-      {
-        "label": "New searches",
-        "free": "3 a day",
-        "yearly": "Unlimited",
-        "monthly": "Unlimited"
-      },
-      {
-        "label": "Aa details and send to AI",
-        "free": "On every article in our catalog",
-        "yearly": "Included",
-        "monthly": "Included"
-      },
-      {
-        "label": "Save and read offline",
-        "free": "Included",
-        "yearly": "Included",
-        "monthly": "Included"
-      }
-    ],
-    "price_label": "Price",
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "sub": "No card. No time limit.",
+      "items": [
+        "3 articles a day",
+        "3 searches a day",
+        "30 papers in your feed each day",
+        "Highlights, notes and send to your AI",
+        "No ads"
+      ],
+      "cta": "Get the app"
+    },
+    "premium": {
+      "name": "Premium",
+      "best": "Best value · Save 41%",
+      "per": "a month",
+      "yearly_price": "$2.92",
+      "yearly_sub": "Billed $34.99 once a year, after a 7-day free trial.",
+      "monthly_price": "$4.99",
+      "monthly_sub": "Billed every month, after a 7-day free trial.",
+      "items": [
+        "Unlimited articles",
+        "Unlimited searches",
+        "An endless feed",
+        "Everything in Free"
+      ],
+      "cta": "Start your free week"
+    },
     "note": "Prices in US dollars; local prices and taxes may vary. After the free trial, subscriptions renew automatically until cancelled. Cancel anytime from the App Store, Google Play or your web subscription portal."
   },
   "faq": {
@@ -279,28 +214,24 @@
         "a": "No. Saluxly is a reading feed of review articles from the medical literature. It helps you keep up with what is being published in your field; it does not replace a clinical reference, a guideline or your own judgment."
       },
       {
-        "q": "Where do the articles come from?",
-        "a": "From PubMed, the database of the U.S. National Library of Medicine. Saluxly keeps review articles, systematic reviews, meta-analyses and guidelines from the last five years, published in journals that pass its quality bar."
+        "q": "How does the free trial work?",
+        "a": "Pick the yearly or the monthly plan in the app and the first 7 days are free. Cancel before they end and you pay nothing. Or skip the trial and stay on the free plan for as long as you like."
       },
       {
-        "q": "Can I read the full paper?",
-        "a": "Yes. Papers with an open license (CC BY or CC0) open inside the app as the original PDF. Other papers open at PubMed Central or on the journal’s website in a browser view, where many are free to read."
-      },
-      {
-        "q": "Is it legal to read the PDFs in the app?",
-        "a": "Yes. Saluxly only hosts papers whose license allows it, credits every paper to its authors and journal, and links the rest to their source instead of copying them."
-      },
-      {
-        "q": "Which languages does it work in?",
-        "a": "The app runs in English, Spanish and Portuguese. Articles are in English, with titles translated automatically. You can search in any of the three languages."
-      },
-      {
-        "q": "Do I need a hospital or university login?",
-        "a": "No. Everything in Saluxly is either openly licensed or free to read at its source. You only need an email address."
+        "q": "How do I cancel?",
+        "a": "Where you subscribed: the App Store, Google Play or your web subscription portal. You keep your access until the end of the period you paid for."
       },
       {
         "q": "Which devices can I use?",
         "a": "iPhone and iPad, including an iPad layout and a home-screen widget; Android; and the web app at app.saluxly.com, with the same account on every one."
+      },
+      {
+        "q": "Does Saluxly use AI?",
+        "a": "Yes, to sort articles by specialty and to understand what you search for. It writes no summaries and gives no medical advice. When you tap AI, the paper goes to the assistant you choose."
+      },
+      {
+        "q": "Do I need a hospital or university login?",
+        "a": "No. Sign in with Apple, Google or your email."
       },
       {
         "q": "What do you do with my data?",
@@ -309,11 +240,10 @@
     ]
   },
   "final": {
-    "h2": "Be the first to read.",
-    "lead": "One email when Saluxly launches on iPhone and iPad. Nothing else."
+    "lead": "Free to start. Set up in a minute."
   },
   "footer": {
-    "text": "Saluxly is a reading tool for health professionals. It is not a medical device and does not provide medical advice. Article data courtesy of the U.S. National Library of Medicine. Saluxly is not affiliated with or endorsed by the NLM, NIH or HHS.",
+    "text": "Saluxly is a reading tool for health professionals. It is not a medical device and does not provide medical advice.",
     "copyright": "© 2026 Saluxly, Inc.",
     "privacy": "Privacy policy",
     "terms": "Terms of service",
@@ -329,7 +259,7 @@
     "questions": [
       {
         "title": "Manage or cancel your subscription",
-        "text": "Subscriptions are billed by Apple. Open Settings on your iPhone, tap your name, then Subscriptions, and choose Saluxly. Cancelling keeps your access until the end of the period you paid for."
+        "text": "Cancel where you subscribed. App Store: open Settings on your iPhone, tap your name, then Subscriptions, and choose Saluxly. Google Play: open the Play Store, then Payments & subscriptions. Web: open app.saluxly.com, then Profile › Subscription. Cancelling keeps your access until the end of the period you paid for."
       },
       {
         "title": "Restore a purchase on a new device",
@@ -337,7 +267,7 @@
       },
       {
         "title": "An article will not open",
-        "text": "Papers marked with an outlined page open at PubMed Central or the journal’s website, which can be slow or show its own security check. Try again in a minute, or open the PubMed record from the article details."
+        "text": "Some papers open on an external site, which can be slow or show its own security check. Try again in a minute."
       },
       {
         "title": "Change your language, profession or specialties",

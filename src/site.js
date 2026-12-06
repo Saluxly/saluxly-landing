@@ -1,19 +1,13 @@
-/* saluxly.com — the bar, the phone menu, the language links and the language offer.
+/* saluxly.com — the bar, the phone menu, the language links and the impulse through the mark.
    No analytics, no cookies, no third-party scripts, and nothing is ever sent from the page. */
 (function () {
   'use strict';
-  var CONFIG = window.SALUXLY || {};
   var doc = document;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LANG = doc.documentElement.lang || 'en';
   var STORAGE = 'saluxly-lang';
-  var OFFERS = { es: ['Ver en español', 'Seguir en inglés'], pt: ['Ver em português', 'Continuar em inglês'] };
 
   function remember(lang) {
     try { localStorage.setItem(STORAGE, lang); } catch (e) { /* storage may be unavailable */ }
-  }
-  function remembered() {
-    try { return localStorage.getItem(STORAGE); } catch (e) { return null; }
   }
 
   // --- The bar shrinks after 80 px.
@@ -40,7 +34,7 @@
     doc.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !menu.hidden) { setMenu(false); menuButton.focus(); } });
   }
 
-  // --- Language links keep the section the reader is in.
+  // --- Language links (at the foot) keep the section the reader is in.
   var sections = Array.prototype.slice.call(doc.querySelectorAll('main section[id]'));
   function currentSection() {
     var line = window.scrollY + 120;
@@ -56,26 +50,41 @@
     });
   });
 
-  // --- On the English page, a visitor whose browser speaks Spanish or Portuguese is offered that version once.
-  var offer = doc.querySelector('[data-offer]');
-  if (offer && LANG === 'en' && !remembered()) {
-    var wanted = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
-      .filter(function (l) { return OFFERS[l]; })[0];
-    if (wanted) {
-      var link = offer.querySelector('[data-offer-link]');
-      var dismiss = offer.querySelector('[data-offer-dismiss]');
-      link.textContent = OFFERS[wanted][0];
-      link.href = '/' + wanted + '/' + (location.hash || '');
-      link.hreflang = wanted;
-      link.lang = wanted;
-      dismiss.textContent = OFFERS[wanted][1];
-      dismiss.lang = wanted;
-      offer.hidden = false;
-      link.addEventListener('click', function () { remember(wanted); var id = currentSection(); if (id) link.href = '/' + wanted + '/#' + id; });
-      dismiss.addEventListener('click', function () { remember('en'); offer.hidden = true; });
-    }
+  // --- The impulse through the mark follows the scroll. Each live mark carries --p, from 0 (only
+  // what has fired is lit) to 1 (the whole mark); the stylesheet draws each fiber from it. Three
+  // places: the hero's mark fires as the page starts to move ("top"), the one beside the three
+  // steps runs as they pass ("track"), and the last one as it comes up the screen ("enter").
+  // Without this script, and with reduced motion, every mark is simply whole.
+  var pulses = Array.prototype.slice.call(doc.querySelectorAll('[data-pulse]'));
+  if (!reduceMotion && pulses.length && window.requestAnimationFrame) {
+    var track = doc.querySelector('[data-track]');
+    var list = track ? track.querySelector('.steps') : null;
+    var steps = Array.prototype.slice.call(doc.querySelectorAll('[data-step]'));
+    var queued = false;
+    var unit = function (value) { return value < 0 ? 0 : value > 1 ? 1 : value; };
+    var paint = function () {
+      queued = false;
+      var height = window.innerHeight;
+      pulses.forEach(function (pulse) {
+        var mode = pulse.getAttribute('data-pulse');
+        var p = 1;
+        if (mode === 'top') {
+          // The sinus node is lit from the start; the rest fires over the first half screen of scroll.
+          p = Math.max(0.1, unit(window.scrollY / (height * 0.5)));
+        } else if (mode === 'track' && list) {
+          var box = list.getBoundingClientRect();
+          p = unit((height * 0.75 - box.top) / Math.max(1, box.height - height * 0.15));
+        } else if (mode === 'enter') {
+          p = unit((height * 0.95 - pulse.getBoundingClientRect().top) / (height * 0.45));
+        }
+        pulse.style.setProperty('--p', p.toFixed(3));
+      });
+      steps.forEach(function (step) { step.classList.toggle('on', step.getBoundingClientRect().top < height * 0.72); });
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(paint); } };
+    doc.documentElement.classList.add('js-pulse');
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
   }
-
-  // --- Smooth scrolling to anchors is CSS; with reduced motion it is instant (also CSS). Nothing to do here.
-  void reduceMotion;
 })();

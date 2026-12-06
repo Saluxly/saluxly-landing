@@ -1,5 +1,5 @@
 // Drives headless Chrome over the DevTools protocol to check the behaviours of the preview:
-// the menu, the language link with the section, the language offer, keyboard focus and motion. Writes screenshots to the folder given. Needs Node 24 (global WebSocket).
+// the menu, the language link with the section, the pricing switch, the impulse that follows the scroll, keyboard focus and motion. Writes screenshots to the folder given. Needs Node 24 (global WebSocket).
 //   node tools/cdp.mjs OUTDIR [url]
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -35,7 +35,7 @@ results.mailto = await evaluate(`[...document.querySelectorAll('a[href^="mailto:
 await open(URL + '#pricing');
 await wait(600);
 results.scrollY = await evaluate(`window.scrollY`);
-results.langHref = await evaluate(`(() => { const a = document.querySelector('.bar [data-lang=es]'); a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); return a.getAttribute('href'); })()`);
+results.langHref = await evaluate(`(() => { const a = document.querySelector('.footer [data-lang=es]'); a.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); return a.getAttribute('href'); })()`);
 results.remembered = await evaluate(`localStorage.getItem('saluxly-lang')`);
 await evaluate(`localStorage.removeItem('saluxly-lang'); ''`);
 await open(URL);
@@ -47,12 +47,12 @@ for (let i = 0; i < 6; i++) { await send('Input.dispatchKeyEvent', { type: 'keyD
 results.seventhTab = await evaluate(`document.activeElement.textContent.trim() || document.activeElement.tagName`);
 await shot('focus-nav');
 
-// 3. Mobile: bottom bar, menu, offer strip (Spanish browser).
+// 3. Mobile: menu; no language offer even with a Spanish browser.
 await mobile(true);
 await send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1', acceptLanguage: 'es-MX,es' });
 await open(URL);
 await wait(400);
-results.offer = await evaluate(`(() => { const o = document.querySelector('[data-offer]'); return o.hidden ? 'hidden' : o.textContent.trim().replace(/\\s+/g, ' '); })()`);
+results.offer = await evaluate(`document.querySelector('[data-offer]') ? 'present' : 'none'`);
 await shot('mobile-top');
 await evaluate(`window.scrollTo({top: 2200, behavior: 'instant'}); ''`);
 await wait(700);
@@ -76,6 +76,19 @@ await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-m
 await open(URL);
 await wait(1600);
 results.motionDone = await evaluate(`getComputedStyle(document.querySelector('.hero-page .page')).opacity + ' / dashoffset ' + getComputedStyle(document.querySelector('.hero-fiber .fiber-path')).strokeDashoffset`);
+
+// 5. Pricing switch (CSS only) and the impulse that follows the scroll.
+await open(URL);
+results.pricingYearly = await evaluate(`[...document.querySelectorAll('.tier--best .tier-price')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.textContent.trim().replace(/\\s+/g, ' ')).join('|')`);
+await evaluate(`document.querySelector('label[for=billing-monthly]').click(); ''`);
+results.pricingMonthly = await evaluate(`[...document.querySelectorAll('.tier--best .tier-price, .tier--best .tier-best')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.textContent.trim().replace(/\\s+/g, ' ')).join('|')`);
+results.pulseTop = await evaluate(`[...document.querySelectorAll('[data-pulse]')].map(e => e.dataset.pulse + '=' + e.style.getPropertyValue('--p')).join(' ')`);
+await evaluate(`window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'}); ''`);
+await wait(500);
+results.pulseEnd = await evaluate(`[...document.querySelectorAll('[data-pulse]')].map(e => e.dataset.pulse + '=' + e.style.getPropertyValue('--p')).join(' ')`);
+await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+await open(URL);
+results.pulseReduced = await evaluate(`document.documentElement.classList.contains('js-pulse') + ' / step opacity ' + getComputedStyle(document.querySelector('[data-step]')).opacity`);
 
 console.log(JSON.stringify(results, null, 2));
 ws.close();

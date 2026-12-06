@@ -21,7 +21,7 @@ const LANGS = ['en', 'es', 'pt'];
 const config = JSON.parse(readFileSync(join(SRC, 'config.json'), 'utf8'));
 const dictionaries = Object.fromEntries(LANGS.map((lang) => [lang, JSON.parse(readFileSync(join(SRC, 'i18n', `${lang}.json`), 'utf8'))]));
 const partials = {};
-for (const name of ['head', 'bar', 'footer', 'contact', 'store', 'mark', 'phone', 'page', 'sheet']) {
+for (const name of ['head', 'bar', 'footer', 'contact', 'store', 'mark', 'pulse', 'phone', 'page', 'sheet']) {
   partials[name] = readFileSync(join(SRC, 'partials', `${name}.html`), 'utf8');
 }
 
@@ -225,9 +225,10 @@ function pageData(lang, page) {
     app_store_url: config.app_store_url,
     play_store_url: config.play_store_url,
     web_app_url: config.web_app_url,
-    // The official badges are optional files: without them the store partial renders a plain text button.
-    app_store_badge: existsSync(join(ROOT, 'assets', 'img', 'app-store-badge.svg')),
-    play_store_badge: existsSync(join(ROOT, 'assets', 'img', 'google-play-badge.png')),
+    // The official badges, one file per language as Apple and Google publish them (Google's with its
+    // transparent margin cropped, nothing redrawn); without a file the store partial renders a plain text button.
+    app_store_badge: existsSync(join(ROOT, 'assets', 'img', `app-store-badge-${lang}.svg`)),
+    play_store_badge: existsSync(join(ROOT, 'assets', 'img', `google-play-badge-${lang}.png`)),
     config_json: JSON.stringify({ launched: config.launched }),
     is_landing: page === 'landing',
     year: new Date().getFullYear(),
@@ -246,7 +247,7 @@ function jsonLd(lang) {
     },
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Saluxly', applicationCategory: 'MedicalApplication',
-      operatingSystem: 'iOS', inLanguage: ['en', 'es', 'pt'], url: config.site + (lang === 'en' ? '/' : `/${lang}/`),
+      operatingSystem: 'iOS, Android, Web', inLanguage: ['en', 'es', 'pt'], url: config.site + (lang === 'en' ? '/' : `/${lang}/`),
       description: dictionaries[lang].description,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },

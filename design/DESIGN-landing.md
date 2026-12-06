@@ -1,5 +1,7 @@
 # saluxly.com — Diseño y especificación de la landing page
 
+> **Rediseño del 6 de diciembre de 2026 (rama `redesign-2026-12`, decisiones de Gus).** La página se reduce a lo que invita a suscribirse: (1) no se menciona PubMed ni de dónde vienen los artículos, ni Scimago, ni los idiomas, ni "the original paper, as the journal published it"; (2) el lema "Let the papers find you." es el titular y el cierre, con "find you." en cursiva ámbar; (3) el impulso recorre la marca de conducción conforme se baja la página; (4) los pasos son Scroll your feed · Tap a paper · Start reading; (5) sección nueva "Not another AI."; (6) precios con dos opciones, Free y Premium anual, y un interruptor discreto Yearly / Monthly que muestra el precio mensual; (7) insignias oficiales de App Store y Google Play y botón "Open web app"; (8) el cambio de idioma queda solo en el pie y desaparece la franja "Ver en español"; (9) "No ads" se menciona en pequeño; (10) el pie ya no lleva la frase de la NLM ni la página dice dónde abren los demás artículos: eso vive en los textos legales. Se quitan las secciones Declaración, Where every paper comes from y Founder. Las secciones 4, 5 y 9 de este documento ya describen el rediseño; los tableros de `reference/` y `screenshots/` siguen mostrando la versión anterior.
+>
 > **Revisión del 17 de octubre de 2026.** Cambios respecto a la primera entrega: (1) no hay formulario de lista de espera ni servicio externo; en su lugar, botón "Email us" y la invitación a escribir a contact@saluxly.com; (2) la prueba gratuita es la oferta introductoria nativa de la App Store (7 días, en los dos planes), por lo que desaparece "No card needed" y el texto pasa a "Try it free for 7 days"; (3) la app **no** genera resúmenes con IA ni responde preguntas: "Aa" muestra los datos del artículo y el abstract publicado, y "AI" envía el PDF a la app de IA que el usuario elija mediante la hoja de compartir. Se corrigieron el paso 3 de "How it works", el bloque 3 de "Product", la fila de precios y la pantalla `screens/screen-summary@2x.png`. Los párrafos de más abajo ya incorporan estos cambios.
 
 Diseño del 17 de octubre de 2026. Sustituye por completo la página actual de `saluxly-landing`. La referencia visual son los tableros "Landing page, desktop", "Landing page, phone", "Legal page template", "Support and delete account", "Share image" y "Hero after launch" del lienzo de diseño; aquí van en `reference/` como HTML y en `screenshots/` como PNG.
@@ -45,7 +47,7 @@ Sin otros colores. Las "cabeceras" de revista en las miniaturas usan `#1F4E79`, 
 
 Escala de escritorio (px / line-height):
 - H1 hero 86 / 0.98, letter-spacing −1.5
-- H2 sección 46 / 1.1 (la declaración de PubMed, 52)
+- H2 sección 46 / 1.1
 - H3 bloque de producto 38 / 1.1; paso 28 / 1.15; fila 22–24 / 1.2
 - Entradilla 21 / 32 (hero), 18 / 28 (secciones), 17.5 / 27 (bloques)
 - Texto 16 / 24; notas 13.5–14 / 20
@@ -68,91 +70,68 @@ Medida: párrafos de 440 a 640 px en escritorio, nunca más de 72 caracteres por
 - **Teléfono:** marco de 10 px `#0B0705`, radio 46, sombra `0 40px 90px rgba(0,0,0,.6)`. En producción contiene capturas reales de la app; mientras no existan, las imágenes de `screens/`.
 - **Página de PDF:** ver `reference/`; en producción es una imagen (PNG 2x o SVG) exportada del tablero, con rotación −7° y sombra `0 30px 60px rgba(0,0,0,.55)`.
 - **Hoja en contorno:** la de `design/icons/external-sheet-dark.svg` de la app.
-- **Marca de conducción:** SVG vectorial de la app; versión grande al 13 % de opacidad detrás del hero.
+- **Marca de conducción:** SVG vectorial de la app; versión grande y tenue detrás del hero (reposo al 13 %, lo ya encendido al 60 %). La marca viva es `src/partials/pulse.html`: una capa en reposo y una capa encendida cuyos trazos se dibujan según `--p` (0 a 1).
 
 ## 4. Estructura y texto (inglés)
 
-Las traducciones al español (de México) y portugués (de Brasil) se hacen en el repositorio a partir de este texto y se entregan a Gus en una tabla de tres columnas para revisión antes de publicar. Mantener los mismos nombres de acción en todo el sitio: "Email us" es el único verbo de contacto.
+El texto vigente es el de `src/i18n/en.json`; español (de México) y portugués (de Brasil) lo traducen en `es.json` y `pt.json`. Aquí va lo esencial de cada sección.
 
 ### Barra
 - Marca (SVG + "Saluxly", con "ly" en ámbar) a la izquierda.
-- Enlaces: How it works · Product · Pricing · Questions (anclas).
-- Derecha: selector EN / ES / PT y botón "Email us" (`mailto:contact@saluxly.com?subject=Saluxly%20launch`).
+- Enlaces: How it works · Pricing · Questions (anclas). Sin selector de idioma.
+- Derecha: botón "Get the app" (ancla `#get`, la sección final con las tres maneras de entrar).
 - Al desplazarse 80 px: la barra pasa a 64 px de alto, fondo `#17100C` al 85 % con desenfoque, línea inferior.
-- Móvil: marca, selector y botón de menú. El menú es una hoja a pantalla completa con los cuatro enlaces en serif de 30 px y el botón.
+- Móvil: marca y botón de menú. El menú es una hoja a pantalla completa con los tres enlaces en serif de 30 px y los botones de tienda.
 
 ### Hero
-- H1: **Let the papers find you.**
-- Entradilla: Saluxly reads PubMed for you and builds a daily feed of review articles for your specialty, with the original PDF inside the app.
-- Sin formulario. Botón "Email us" (mailto) junto al texto: Want to know when Saluxly launches? Write to contact@saluxly.com.
-- Nota: Launching first on iPhone and iPad. Try it free for 7 days, then keep the free plan or subscribe. We answer every email ourselves.
-- Visual: teléfono con el feed; página de PDF inclinada que llega desde el titular por la fibra; marca de conducción grande y tenue detrás. En móvil, el teléfono queda centrado con la página sobre su lado izquierdo y un degradado al final.
-
-### Declaración
-- H2 (52 px): PubMed adds more than a million new records a year. You need five.
-- Tres filas:
-  - **Review articles only, from the last five years.** Systematic reviews, meta-analyses, guidelines and narrative reviews. No primary studies to sift through.
-  - **Journals that meet a quality bar.** Indexed in MEDLINE or with an established citation record, ranked by impact within each specialty.
-  - **Chosen for your specialty and profession.** Forty-plus specialties and six professions, in English, Spanish or Portuguese.
+- H1 en dos líneas: **Let the papers** / ***find you.*** (la segunda en cursiva, ámbar claro).
+- Entradilla: A daily feed of review articles, chosen for your specialty. Open one and read.
+- Insignias oficiales "Download on the App Store" y "Get it on Google Play" (en el idioma de la página, sin redibujar) y botón de contorno "Open web app".
+- Nota pequeña: Free to start · 7-day free trial of Premium · No ads.
+- Visual: teléfono con el feed; página de PDF inclinada a la que llega la fibra que sale del final del titular (la fibra va anclada a "find you.", en cualquier idioma y tamaño); marca de conducción grande detrás, que se enciende con el primer medio alto de pantalla de desplazamiento.
 
 ### How it works
-- H2: Three steps, then it runs on its own.
-- Fibra horizontal con tres nodos sobre las columnas. Numerales 1, 2, 3 en serif ámbar claro (es una secuencia real).
-  1. **Choose your specialties.** One or several. Physicians, residents, students, dentists, nurses and dietitians each get a feed of their own. Visual: chips Obstetrics y Neonatology activos, Cardiology y All medicine inactivos.
-  2. **Open the feed.** New review articles every day, ranked for you. Heart the ones you want to keep. Visual: una fila del feed con el corazón activo.
-  3. **Read the paper.** The original PDF opens inside the app, with highlights and notes, and the article's details one tap away. Visual: página de PDF pequeña y "Aa".
+- H2: Three steps. That’s all.
+- Escritorio: la marca de conducción a la izquierda, fija mientras pasan los pasos, y el impulso la recorre de nodo sinusal a Purkinje conforme se baja. Móvil: la marca va en una franja fija bajo la barra. Cada paso se aclara al entrar.
+  1. **Scroll your feed.** Review articles picked for your specialty, new every day. Visual: dos filas del feed, la segunda desvaneciéndose.
+  2. **Tap a paper.** The one that catches your eye. Keep the others for later with a heart. Visual: una fila tocada, con el corazón activo.
+  3. **Start reading.** Highlight what matters, add notes, and pick up where you left off. Visual: página de PDF pequeña.
+
+### Not another AI
+- H2: Not another AI.
+- ChatGPT, Claude and the others already answer questions well. Saluxly does the part that comes first: it puts the right paper in front of you.
+- And then, if you want, tap AI and send it to the assistant you already use: for a summary, questions, a quiz, whatever you need.
+- Visual: página pequeña → botón "AI" → tres fibras a los chips Summarize it · Ask a question · Quiz me. Solo nombres en texto, sin logotipos de terceros.
 
 ### Product
-- H2: Built for how doctors read. Entradilla: Short on time and long on standards. Saluxly brings you the paper, not a link farm.
-- Cuatro bloques alternando visual y texto (visual izquierda en el 1.º y 3.º). Cada visual es un panel de 620 px de alto con degradado de superficie a fondo, línea de 1 px, radio 30, con el teléfono al 90 % y un degradado al pie.
-  1. **Chosen for you, not for advertisers.** Every paper in your feed is there because of your specialties and what you read, never because someone paid for the spot. No ads, no sponsors, no pharma. (pantalla: feed)
-  2. **The original paper, as the journal published it.** Open-license papers (CC BY and CC0) open inside Saluxly in a native reader. Highlight, take notes and keep them offline. Everything else opens at PubMed Central or the journal's site, clearly marked. (pantalla: lector)
-  3. **The essentials at a glance. Your AI one tap away.** Aa shows what you need before you open the paper: review type, authors, journal, year, topics and the published abstract. AI sends the PDF to the AI assistant you already use, so you can ask questions or get a summary there. Saluxly itself never sends your reading to an AI. (pantalla: hoja Aa con datos y abstract; `screens/screen-summary@2x.png`)
-  4. **Search that speaks medicine.** Type in English, Spanish or Portuguese, with abbreviations or typos. Saluxly maps your words to medical subject headings and returns the reviews that are about your topic, not the ones that merely mention it. (pantalla: buscador con "aspirina preeclampsia prevención")
-
-### Where every paper comes from
-- H2: Where every paper comes from. Entradilla: The whole pipeline, with nothing hidden. Article data courtesy of the U.S. National Library of Medicine.
-- Debajo, a la izquierda: página sólida y hoja en contorno con la nota: A solid page means the PDF is in the app. An outlined page means it opens at its source.
-- Derecha, cuatro pasos unidos por una fibra vertical con nodos:
-  - **Indexed in PubMed.** Review articles, systematic reviews, meta-analyses and guidelines published in the last five years.
-  - **Through a quality bar.** Journals indexed in MEDLINE or with an established citation record, ranked by impact within their specialty.
-  - **Checked for its license.** Papers with an open license (CC BY or CC0) are hosted and open inside the app. The rest open at PubMed Central or the journal's own site.
-  - **Credited, always.** Every paper carries its authors, journal, year and license, with a link to the PubMed record.
+- H2: Built for how you read. Entradilla: Short on time, long on standards.
+- Tres bloques alternando visual y texto:
+  1. **Chosen for you, not for advertisers.** (pantalla: feed; aquí va "No ads, no sponsors", en texto corrido)
+  2. **Read it your way.** Subrayados, notas, retomar donde te quedaste, guardar con un corazón. (pantalla: lector)
+  3. **Search that speaks medicine.** (pantalla: buscador; en la captura la etiqueta del segundo resultado dice "Free to read")
+- La lectura sin conexión existe pero no se destaca.
 
 ### Made for the way you practice
-- H2: Made for the way you practice. Entradilla: Six professions, forty-plus specialties, one app. Pick yours in the first minute and change it whenever you like.
-- Filas: **Physicians and residents** — Your specialties, plus the reviews from all of medicine that everyone should know. **Medical students** — The core topics of the clinical years, at the level of a rotation. **Dentists, nurses and dietitians** — A feed built from your own profession's journals, not a filtered copy of the medical one.
-- Chips con las especialidades (la lista real de la app, en orden alfabético) y "and more" / "and 26 more" en móvil.
-
-### Founder
-- Cita (serif 32, comillas tipográficas): "I built Saluxly because the papers I needed kept reaching me too late, or not at all. I wanted the review that changes practice to show up on its own, in full, the week it comes out, without ads and without a hospital login."
-- Firma: **Gustavo González, MD**, fetal medicine specialist and founder of Saluxly. *(Nombre, cargo y texto pendientes de aprobación de Gus; si prefiere no aparecer, la sección se quita entera.)*
+- H2: Made for the way you practice. Entradilla: Physicians, residents, students, dentists, nurses and dietitians. Forty-plus specialties. Pick yours in the first minute and change them whenever you like.
+- Chips con las especialidades (la lista real de la app, en orden alfabético) y "and more" / "and 26 more" en móvil. Sin filas por profesión.
 
 ### Pricing
-- H2: Try it free for 7 days. Entradilla: Then keep the free plan or subscribe. Billing through the App Store; cancel any time.
-- Tabla de cuatro columnas (concepto, Free, Yearly, Monthly). La columna Yearly lleva fondo de superficie, borde superior ámbar de 2 px, radio 16 arriba y abajo y la nota "Best value" en ámbar claro. Cabeceras: Free "No subscription needed"; Yearly "$2.92 a month, billed once a year"; Monthly "Billed every month".
-- Filas: Daily feed — 30 papers a day / Endless / Endless. Articles you can open — 3 a day / Unlimited / Unlimited. New searches — 3 a day / Unlimited / Unlimited. Aa details and send to AI — With every article you open / Included / Included. Save and read offline — Included / Included / Included. Price — $0 / $34.99 a year / $4.99 a month (serif 22).
-- Nota: Prices in US dollars; local prices and taxes may vary. Subscriptions renew automatically until cancelled in your App Store settings.
-- Móvil: tres paneles apilados en el orden Yearly (destacado), Monthly, Free, cada uno con sus filas.
-- Cuando exista Android, la nota dice "App Store or Google Play".
+- H2: Start free. Go unlimited when you’re ready. Entradilla: Every feature is in the free plan. Premium takes the daily limits away, and your first 7 days are free.
+- Dos paneles: **Free** ($0 · No card. No time limit. · 3 articles a day, 3 searches a day, 30 papers in your feed each day, Highlights, notes and send to your AI, No ads · botón de contorno "Get the app") y **Premium**, destacado (borde ámbar; Unlimited articles, Unlimited searches, An endless feed, Everything in Free · botón "Start your free week").
+- Sobre los paneles, a la derecha, un interruptor pequeño **Yearly / Monthly** (dos radios y CSS, sin JavaScript), con Yearly elegido. Yearly: "$2.92 a month", "Billed $34.99 once a year, after a 7-day free trial." y la etiqueta "Best value · Save 41%". Monthly: "$4.99 a month", "Billed every month, after a 7-day free trial.", sin etiqueta. El cobro real siempre se dice junto al precio: nada se esconde.
+- Nota: Prices in US dollars; local prices and taxes may vary. After the free trial, subscriptions renew automatically until cancelled. Cancel anytime from the App Store, Google Play or your web subscription portal.
+- Móvil: Premium primero, Free debajo. Los dos botones llevan a `#get`.
 
 ### Questions
 - H2: Questions, answered. Acordeón con `<details>`/`<summary>`, el primero abierto, icono "+" en ámbar claro que gira 45° al abrir.
-  1. **Is Saluxly a textbook or a clinical reference?** No. Saluxly is a reading feed of review articles from the medical literature. It helps you keep up with what is being published in your field; it does not replace a clinical reference, a guideline or your own judgment.
-  2. **Where do the articles come from?** From PubMed, the database of the U.S. National Library of Medicine. Saluxly keeps review articles, systematic reviews, meta-analyses and guidelines from the last five years, published in journals that pass its quality bar.
-  3. **Can I read the full paper?** Yes. Papers with an open license (CC BY or CC0) open inside the app as the original PDF. Other papers open at PubMed Central or on the journal's website in a browser view, where many are free to read.
-  4. **Is it legal to read the PDFs in the app?** Yes. Saluxly only hosts papers whose license allows it, credits every paper to its authors and journal, and links the rest to their source instead of copying them.
-  5. **Which languages does it work in?** The app runs in English, Spanish and Portuguese. Articles are in English, with titles translated automatically. You can search in any of the three languages.
-  6. **Do I need a hospital or university login?** No. Everything in Saluxly is either openly licensed or free to read at its source. You only need an email address.
-  7. **Which devices can I use?** iPhone and iPad first, including an iPad layout and a home-screen widget. Android follows, and a web version is planned.
-  8. **What do you do with my data?** Your email signs you in. What you read and save personalizes your feed. Saluxly shows no ads, uses no advertising trackers and does not sell your data. You can delete your account from the app at any time.
+- Siete preguntas: textbook or clinical reference · how the free trial works · how to cancel · which devices · does Saluxly use AI · hospital or university login · what we do with your data. Ninguna explica de dónde vienen los artículos ni los idiomas.
 
-### Final
-- Marca de conducción centrada (110 px), H2 (56): Be the first to read. Entradilla: Want to know when Saluxly launches on iPhone and iPad? Write to contact@saluxly.com. Botón "Email us" (mailto). Sin formulario.
+### Final (`#get`)
+- Marca de conducción centrada, que se enciende al entrar en pantalla; el lema repetido como H2; entradilla "Free to start. Set up in a minute."; las dos insignias y "Open web app".
 
 ### Footer
-- Marca; texto: Saluxly is a reading tool for health professionals. It is not a medical device and does not provide medical advice. Article data courtesy of the U.S. National Library of Medicine. Saluxly is not affiliated with or endorsed by the NLM, NIH or HHS. © 2026 Saluxly, Inc.
-- Enlaces: Privacy policy · Terms of service · Support · Delete your account. Correo contact@saluxly.com. Selector de idioma.
+- Marca; texto: Saluxly is a reading tool for health professionals. It is not a medical device and does not provide medical advice. © 2026 Saluxly, Inc.
+- Enlaces: Privacy policy · Terms of service · Support · Delete your account. Correo contact@saluxly.com. Debajo, pequeño: English · Español · Português (el único cambio de idioma del sitio).
 
 ## 5. Comportamiento
 
@@ -161,21 +140,22 @@ Las traducciones al español (de México) y portugués (de Brasil) se hacen en e
 
 ### Idiomas
 - Tres páginas estáticas generadas desde una plantilla y tres diccionarios JSON: `/` (en), `/es/` y `/pt/`. `hreflang` cruzado y `x-default` en las tres, `lang` correcto en `<html>`, `canonical` por idioma.
-- Sin redirección automática. Si el idioma del navegador es español o portugués y el visitante está en `/`, una franja discreta bajo la barra ofrece "Ver en español" / "Ver em português"; se recuerda la elección (localStorage) y no vuelve a aparecer.
-- El selector conserva la sección (ancla) al cambiar de idioma.
+- Sin redirección automática y sin franja de oferta de idioma. El cambio de idioma son tres enlaces pequeños en el pie; la página no menciona los idiomas en ningún otro lugar.
+- El enlace conserva la sección (ancla) al cambiar de idioma y recuerda la elección (localStorage).
 
 ### Movimiento
-- Una sola secuencia al cargar el hero, en CSS: la fibra se dibuja (stroke-dashoffset, 900 ms) y la página de PDF entra deslizándose 24 px con un fundido (500 ms, retraso 500 ms). Nada más se anima al desplazarse.
+- Una sola secuencia al cargar el hero, en CSS: la fibra se dibuja (stroke-dashoffset, 900 ms) y la página de PDF entra deslizándose 24 px con un fundido (500 ms, retraso 500 ms).
+- **El impulso sigue al desplazamiento.** Cada marca viva lleva `--p` de 0 a 1 (`src/site.js`): la del hero con el primer medio alto de pantalla, la de los tres pasos mientras pasan, la del cierre al entrar. Los tramos de cada fibra son los de la tabla de conducción de la app (sinusal → aurículas → nodo AV → His → ramas → Purkinje). Sin JavaScript todas las marcas están completas.
 - Movimiento que responde al usuario: apertura del acordeón, hoja del menú, desplazamiento suave a las anclas.
-- `prefers-reduced-motion: reduce` desactiva todo lo anterior salvo los cambios de estado.
+- `prefers-reduced-motion: reduce` desactiva todo lo anterior salvo los cambios de estado: las marcas se muestran completas y los pasos a plena opacidad.
 
 ### Móvil
-- Barra fija de 64 px. Cuando el bloque de contacto del hero sale de pantalla aparece una barra inferior fija con "Email us" (mailto); se oculta cuando cualquiera de los dos bloques de contacto está visible.
+- Barra fija de 64 px.
 - Objetivos táctiles mínimos de 44 px. Sin desplazamiento horizontal a 360 px.
 
 ### Después del lanzamiento
 - Un indicador en la configuración (`LAUNCHED = true`) cambia los dos bloques de contacto por los botones de tienda: "Download on the App Store" (y "Get it on Google Play" cuando Android esté publicado), con los recursos oficiales de Apple y Google sin redibujar, y un código QR al enlace de la App Store solo en escritorio. Ver el tablero "Hero after launch".
-- La nota del hero pasa a "Try it free for 7 days, then keep the free plan or subscribe."
+- La nota del hero es "Free to start · 7-day free trial of Premium · No ads". Las insignias están en `assets/img/app-store-badge-{en,es,pt}.svg` y `google-play-badge-{en,es,pt}.png`, tal como las entregan Apple y Google.
 - Después, con reseñas reales en las tiendas, se puede añadir una franja de citas con permiso; nunca testimonios inventados.
 
 ## 6. Páginas
@@ -195,7 +175,7 @@ Las páginas legales se publican con el texto final de los documentos "Saluxly P
 - `<title>`: "Saluxly — Let the papers find you" (en); "Saluxly — Que los artículos te encuentren" (es, revisar con Gus); "Saluxly — Deixe os artigos encontrarem você" (pt, revisar).
 - `<meta name="description">` por idioma, 150–160 caracteres, a partir de la entradilla del hero.
 - Open Graph y Twitter Card con `og/og-image.png` (1200 × 630, exportado del tablero "Share image"); `theme-color` `#17100C`.
-- JSON-LD: `Organization` (Saluxly, Inc., contact@saluxly.com) y `SoftwareApplication` (categoría MedicalApplication, sistemas iOS, precio desde 0 USD).
+- JSON-LD: `Organization` (Saluxly, Inc., contact@saluxly.com) y `SoftwareApplication` (categoría MedicalApplication, sistemas iOS, Android y Web, precio desde 0 USD).
 - `sitemap.xml`, `robots.txt`, favicon SVG + PNG 32/180/512 a partir de la marca de conducción, `manifest.webmanifest` mínimo.
 
 ## 8. Rendimiento y accesibilidad
@@ -205,10 +185,12 @@ Las páginas legales se publican con el texto final de los documentos "Saluxly P
 - Sin analítica, sin cookies, sin fuentes ni scripts de terceros. Por eso no hay banner de cookies.
 
 ## 9. Lo que no debe aparecer
-- Logotipos o marca denominativa de PubMed Central, NLM o NIH. Solo texto, y siempre la frase de cortesía y el deslinde del pie.
+- PubMed, PubMed Central, NLM, NIH o Scimago: ni logotipos ni menciones en la landing. La procedencia, las licencias y la frase de cortesía viven en los textos legales y en la pantalla Data sources de la app.
+- Los idiomas de la app, "the original paper, as the journal published it" o dónde abren los artículos que no están en la app.
+- Logotipos de ChatGPT, Claude u otras IA: solo sus nombres en texto.
+- Precios escondidos: el cobro real (anual o mensual) siempre junto a la cifra.
 - Testimonios, cifras de usuarios o reseñas inventadas.
 - Botones de tienda antes de que la app esté publicada.
-- Promesas que el producto no cumple hoy (web app, Android) sin la palabra "next" o "planned".
 - Precios distintos de $4.99 al mes y $34.99 al año.
 
 ## 10. Archivos de este paquete
