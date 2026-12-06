@@ -259,7 +259,7 @@
     "questions": [
       {
         "title": "Manage or cancel your subscription",
-        "text": "Subscriptions are billed by Apple. Open Settings on your iPhone, tap your name, then Subscriptions, and choose Saluxly. Cancelling keeps your access until the end of the period you paid for."
+        "text": "Cancel where you subscribed. App Store: open Settings on your iPhone, tap your name, then Subscriptions, and choose Saluxly. Google Play: open the Play Store, then Payments & subscriptions. Web: open app.saluxly.com, then Profile › Subscription. Cancelling keeps your access until the end of the period you paid for."
       },
       {
         "title": "Restore a purchase on a new device",
