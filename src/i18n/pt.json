@@ -2,7 +2,7 @@
   "lang": "pt",
   "name": "Português",
   "title": "Saluxly — Deixe os artigos encontrarem você",
-  "description": "O Saluxly lê o PubMed por você e monta todo dia um feed de artigos de revisão da sua especialidade, com o PDF original dentro do app. Primeiro no iPhone e iPad.",
+  "description": "O Saluxly monta todo dia um feed de artigos de revisão médica da sua especialidade. Role, toque em um artigo e comece a ler. Grátis no iPhone, Android e web.",
   "support_title": "Suporte — Saluxly",
   "support_description": "Ajuda com o Saluxly: assinaturas, restaurar uma compra, artigos que não abrem e como excluir sua conta.",
   "delete_title": "Excluir sua conta do Saluxly — Saluxly",
@@ -15,7 +15,6 @@
     "skip": "Ir para o conteúdo",
     "home": "Início do Saluxly",
     "how": "Como funciona",
-    "product": "Produto",
     "pricing": "Preços",
     "faq": "Perguntas",
     "join": "Fale conosco",
@@ -26,10 +25,11 @@
     "get": "Baixar o app"
   },
   "hero": {
-    "h1": "Deixe os artigos encontrarem você.",
-    "lead": "O Saluxly lê o PubMed por você e monta todo dia um feed de artigos de revisão da sua especialidade, com o PDF original dentro do app.",
+    "h1_a": "Deixe os artigos",
+    "h1_b": "encontrarem você.",
+    "lead": "Um feed diário de artigos de revisão, escolhidos para a sua especialidade. Abra um e leia.",
+    "note_launched": "Grátis para começar · 7 dias de teste do Premium · Sem anúncios",
     "note": "Primeiro no iPhone e no iPad. Experimente grátis por 7 dias.",
-    "note_launched": "Experimente grátis por 7 dias.",
     "visual_alt": "O feed do Saluxly em um iPhone, com a primeira página de um artigo de revisão ao lado."
   },
   "contact": {
@@ -43,131 +43,83 @@
     "qr": "Escaneie para instalar",
     "web": "Abrir o app web"
   },
-  "claim": {
-    "h2": "O PubMed soma mais de um milhão de registros novos por ano. Você precisa de cinco.",
-    "rows": [
-      {
-        "title": "Só artigos de revisão, dos últimos cinco anos.",
-        "text": "Revisões sistemáticas, metanálises, diretrizes e revisões narrativas. Sem estudos primários para peneirar."
-      },
-      {
-        "title": "Revistas que passam por um filtro de qualidade.",
-        "text": "Indexadas no MEDLINE ou com um histórico consolidado de citações, ordenadas por impacto dentro de cada especialidade."
-      },
-      {
-        "title": "Escolhidos para a sua especialidade e profissão.",
-        "text": "Mais de quarenta especialidades e seis profissões, em inglês, espanhol ou português."
-      }
-    ]
-  },
   "how": {
-    "h2": "Três passos, e depois funciona sozinho.",
+    "h2": "Três passos. Só isso.",
     "steps": [
       {
-        "title": "Escolha suas especialidades",
-        "text": "Uma ou várias. Médicos, residentes, estudantes, dentistas, enfermeiros e nutricionistas têm cada um o seu próprio feed."
+        "title": "Role o seu feed",
+        "text": "Artigos de revisão escolhidos para a sua especialidade, novos todo dia."
       },
       {
-        "title": "Abra o feed",
-        "text": "Artigos de revisão novos todo dia, ordenados para você. Marque com um coração os que quiser guardar."
+        "title": "Toque em um artigo",
+        "text": "Aquele que chamar a sua atenção. Guarde os outros para depois com um coração."
       },
       {
-        "title": "Leia o artigo",
-        "text": "O PDF original abre dentro do app, com destaques e notas, e os dados do artigo a um toque."
+        "title": "Comece a ler",
+        "text": "Destaque o que importa, adicione notas e continue de onde parou."
       }
     ],
-    "chips": {
-      "on": [
-        "Obstetrícia",
-        "Neonatologia"
-      ],
-      "off": [
-        "Cardiologia",
-        "Toda a medicina"
-      ]
-    },
-    "row": {
-      "title": "Restrição do crescimento fetal: rastreamento, diagnóstico e momento do parto",
-      "journal": "Journal of Clinical Medicine",
-      "meta": [
-        "Revisão",
-        "2025",
-        "16 páginas"
-      ],
-      "saved": "Salvo"
-    },
-    "aa": "Aa"
+    "rows": [
+      {
+        "title": "Restrição do crescimento fetal: rastreamento, diagnóstico e momento do parto",
+        "journal": "Journal of Clinical Medicine",
+        "meta": [
+          "Revisão",
+          "2025",
+          "16 páginas"
+        ]
+      },
+      {
+        "title": "Risco cardiovascular após os distúrbios hipertensivos da gestação",
+        "journal": "Frontiers in Cardiovascular Medicine",
+        "meta": [
+          "Revisão",
+          "2024",
+          "12 páginas"
+        ]
+      }
+    ],
+    "saved": "Salvo"
+  },
+  "ai": {
+    "h2": "Não é mais uma IA.",
+    "first": "O ChatGPT, o Claude e os outros já respondem bem. O Saluxly faz o que vem antes: coloca o artigo certo na sua frente.",
+    "then": "E depois, se quiser, toque em AI e envie para o assistente que você já usa: para um resumo, perguntas, um teste rápido, o que precisar.",
+    "button": "AI",
+    "asks": [
+      "Resuma",
+      "Faça uma pergunta",
+      "Me teste"
+    ]
   },
   "product": {
-    "h2": "Feito para o jeito como os médicos leem.",
-    "lead": "Pouco tempo e muita exigência. O Saluxly traz o artigo para você, não uma coleção de links.",
+    "h2": "Feito para o jeito como você lê.",
+    "lead": "Pouco tempo, muita exigência.",
     "blocks": [
       {
         "screen": "feed",
         "title": "Escolhidos para você, não para anunciantes.",
-        "text": "Cada artigo do seu feed está ali por causa das suas especialidades e do que você lê, nunca porque alguém pagou pelo espaço. Sem anúncios, sem patrocínios, sem farmacêuticas.",
+        "text": "Cada artigo do seu feed está ali por causa da sua especialidade e do que você lê. Sem anúncios, sem patrocínios.",
         "alt": "A tela do feed: uma lista de artigos de revisão escolhidos para as especialidades do leitor."
       },
       {
         "screen": "reader",
-        "title": "O artigo original, como a revista publicou.",
-        "text": "Artigos com licença aberta (CC BY e CC0) abrem dentro do Saluxly em um leitor nativo. Marque, faça anotações e guarde-os off-line. Todo o resto abre no PubMed Central ou no site da revista, claramente indicado.",
-        "alt": "A tela do leitor: o PDF original de um artigo com um trecho marcado."
-      },
-      {
-        "screen": "summary",
-        "title": "O essencial num relance. Sua IA a um toque.",
-        "text": "Aa mostra o que você precisa antes de abrir o artigo: tipo de revisão, autores, revista, ano, temas e o abstract publicado. AI envia o PDF ao assistente de IA que você já usa, para perguntar ou pedir um resumo lá. O Saluxly nunca envia sua leitura a uma IA por conta própria.",
-        "alt": "A folha Aa de um artigo: tipo de revisão, autores, revista, ano, páginas, licença, temas e o abstract publicado."
+        "title": "Leia do seu jeito.",
+        "text": "Destaque o que importa, adicione notas e continue de onde parou. Salve um artigo com um coração e ele estará lá quando você voltar.",
+        "alt": "A tela do leitor: um artigo com um trecho marcado."
       },
       {
         "screen": "search",
         "title": "Uma busca que fala medicina.",
-        "text": "Escreva em inglês, espanhol ou português, com abreviações ou erros de digitação. O Saluxly traduz suas palavras para descritores médicos e devolve as revisões que tratam do seu tema, não as que apenas o mencionam.",
+        "text": "Escreva como você fala, com abreviações e erros de digitação. O Saluxly entende a medicina por trás das suas palavras e traz as revisões que tratam do seu tema, não as que apenas o mencionam.",
         "alt": "A tela de busca: a consulta “aspirina preeclampsia prevención” entendida como três conceitos médicos, com as revisões correspondentes."
-      }
-    ]
-  },
-  "sources": {
-    "h2": "De onde vem cada artigo.",
-    "lead": "Todo o caminho, sem nada escondido. Dados dos artigos por cortesia da U.S. National Library of Medicine.",
-    "legend": "Uma página sólida significa que o PDF está no app. Uma página em contorno significa que ele abre na fonte.",
-    "steps": [
-      {
-        "title": "Indexado no PubMed",
-        "text": "Artigos de revisão, revisões sistemáticas, metanálises e diretrizes publicados nos últimos cinco anos."
-      },
-      {
-        "title": "Passa por um filtro de qualidade",
-        "text": "Revistas indexadas no MEDLINE ou com um histórico consolidado de citações, ordenadas por impacto dentro da sua especialidade."
-      },
-      {
-        "title": "Tem a licença verificada",
-        "text": "Artigos com licença aberta (CC BY ou CC0) são hospedados e abrem dentro do app. Os demais abrem no PubMed Central ou no site da própria revista."
-      },
-      {
-        "title": "Com crédito, sempre",
-        "text": "Cada artigo traz seus autores, revista, ano e licença, com um link para o registro no PubMed."
       }
     ]
   },
   "practice": {
     "h2": "Feito para o jeito como você atua.",
-    "lead": "Seis profissões, mais de quarenta especialidades, um app. Escolha as suas no primeiro minuto e mude quando quiser.",
-    "rows": [
-      {
-        "title": "Médicos e residentes",
-        "text": "Suas especialidades, mais as revisões de toda a medicina que todos deveriam conhecer."
-      },
-      {
-        "title": "Estudantes de medicina",
-        "text": "Os temas centrais dos anos clínicos, no nível de um rodízio."
-      },
-      {
-        "title": "Dentistas, enfermeiros e nutricionistas",
-        "text": "Um feed feito com as revistas da sua própria profissão, não uma cópia filtrada do feed de medicina."
-      }
-    ],
+    "lead": "Médicos, residentes, estudantes, dentistas, enfermeiros e nutricionistas. Mais de quarenta especialidades. Escolha as suas no primeiro minuto e mude quando quiser.",
+    "label": "Especialidades",
     "specialties": [
       "Alergia e imunologia",
       "Anestesiologia",
@@ -216,59 +168,42 @@
     "more_mobile": "e mais 26"
   },
   "pricing": {
-    "h2": "Experimente grátis por 7 dias.",
-    "lead": "Comece um teste grátis de 7 dias em qualquer um dos dois planos; depois ele renova pelo preço do plano, a menos que você cancele. Ou fique no plano gratuito pelo tempo que quiser.",
-    "best": "Melhor valor",
-    "plans": {
-      "free": {
-        "name": "Gratuito",
-        "sub": "Sem assinatura",
-        "price": "US$ 0"
-      },
-      "yearly": {
-        "name": "Anual",
-        "sub": "US$ 2,92 por mês, cobrado uma vez por ano",
-        "price": "US$ 34,99 por ano"
-      },
-      "monthly": {
-        "name": "Mensal",
-        "sub": "Cobrado todo mês",
-        "price": "US$ 4,99 por mês"
-      }
+    "h2": "Comece grátis. Passe para o ilimitado quando quiser.",
+    "lead": "Todos os recursos estão no plano gratuito. O Premium tira os limites diários, e os seus primeiros 7 dias são grátis.",
+    "billing": {
+      "label": "Cobrança",
+      "yearly": "Anual",
+      "monthly": "Mensal"
     },
-    "rows": [
-      {
-        "label": "Feed diário",
-        "free": "30 artigos por dia",
-        "yearly": "Sem limite",
-        "monthly": "Sem limite"
-      },
-      {
-        "label": "Artigos que você pode abrir",
-        "free": "3 por dia",
-        "yearly": "Ilimitados",
-        "monthly": "Ilimitados"
-      },
-      {
-        "label": "Buscas novas",
-        "free": "3 por dia",
-        "yearly": "Ilimitadas",
-        "monthly": "Ilimitadas"
-      },
-      {
-        "label": "Dados Aa e enviar à IA",
-        "free": "Em todos os artigos do catálogo",
-        "yearly": "Incluídos",
-        "monthly": "Incluídos"
-      },
-      {
-        "label": "Salvar e ler off-line",
-        "free": "Incluído",
-        "yearly": "Incluído",
-        "monthly": "Incluído"
-      }
-    ],
-    "price_label": "Preço",
+    "free": {
+      "name": "Gratuito",
+      "price": "US$ 0",
+      "sub": "Sem cartão. Sem prazo.",
+      "items": [
+        "3 artigos por dia",
+        "3 buscas por dia",
+        "30 artigos no seu feed por dia",
+        "Destaques, notas e envio para a sua IA",
+        "Sem anúncios"
+      ],
+      "cta": "Baixar o app"
+    },
+    "premium": {
+      "name": "Premium",
+      "best": "Melhor valor · Economize 41%",
+      "per": "por mês",
+      "yearly_price": "US$ 2,92",
+      "yearly_sub": "Uma única cobrança de US$ 34,99 por ano, após 7 dias de teste grátis.",
+      "monthly_price": "US$ 4,99",
+      "monthly_sub": "Cobrado todo mês, após 7 dias de teste grátis.",
+      "items": [
+        "Artigos ilimitados",
+        "Buscas ilimitadas",
+        "Um feed sem fim",
+        "Tudo do plano gratuito"
+      ],
+      "cta": "Comece sua semana grátis"
+    },
     "note": "Preços em dólares americanos; os preços locais e os impostos podem variar. Após o teste grátis, as assinaturas são renovadas automaticamente até você cancelar. Cancele quando quiser pela App Store, pelo Google Play ou pelo portal da sua assinatura web."
   },
   "faq": {
@@ -279,28 +214,24 @@
         "a": "Não. O Saluxly é um feed de leitura de artigos de revisão da literatura médica. Ele ajuda você a acompanhar o que está sendo publicado na sua área; não substitui uma referência clínica, uma diretriz nem o seu próprio julgamento."
       },
       {
-        "q": "De onde vêm os artigos?",
-        "a": "Do PubMed, a base de dados da U.S. National Library of Medicine. O Saluxly mantém artigos de revisão, revisões sistemáticas, metanálises e diretrizes dos últimos cinco anos, publicados em revistas que passam pelo seu filtro de qualidade."
+        "q": "Como funciona o teste grátis?",
+        "a": "Escolha o plano anual ou o mensal no app e os primeiros 7 dias são grátis. Se você cancelar antes do fim, não paga nada. Ou pule o teste e fique no plano gratuito pelo tempo que quiser."
       },
       {
-        "q": "Posso ler o artigo completo?",
-        "a": "Sim. Artigos com licença aberta (CC BY ou CC0) abrem dentro do app como o PDF original. Os demais abrem no PubMed Central ou no site da revista em uma visualização do navegador, onde muitos são gratuitos."
-      },
-      {
-        "q": "É legal ler os PDFs no app?",
-        "a": "Sim. O Saluxly só hospeda artigos cuja licença permite, dá crédito a cada artigo, aos autores e à revista, e leva os demais à fonte em vez de copiá-los."
-      },
-      {
-        "q": "Em quais idiomas ele funciona?",
-        "a": "O app funciona em inglês, espanhol e português. Os artigos estão em inglês, com os títulos traduzidos automaticamente. Você pode buscar em qualquer um dos três idiomas."
-      },
-      {
-        "q": "Preciso de login de hospital ou de universidade?",
-        "a": "Não. Tudo no Saluxly tem licença aberta ou é gratuito na fonte. Você só precisa de um e-mail."
+        "q": "Como eu cancelo?",
+        "a": "Onde você assinou: App Store, Google Play ou o portal da sua assinatura web. Você mantém o acesso até o fim do período pago."
       },
       {
         "q": "Em quais aparelhos posso usar?",
         "a": "iPhone e iPad, com um layout para iPad e um widget na tela de início; Android; e o app web em app.saluxly.com, com a mesma conta em todos."
+      },
+      {
+        "q": "O Saluxly usa IA?",
+        "a": "Sim, para organizar os artigos por especialidade e entender o que você busca. Ele não escreve resumos nem dá aconselhamento médico. Quando você toca em AI, o artigo vai para o assistente que você escolher."
+      },
+      {
+        "q": "Preciso de login de hospital ou de universidade?",
+        "a": "Não. Entre com Apple, Google ou seu e-mail."
       },
       {
         "q": "O que vocês fazem com os meus dados?",
@@ -309,11 +240,10 @@
     ]
   },
   "final": {
-    "h2": "Seja um dos primeiros a ler.",
-    "lead": "Um e-mail quando o Saluxly for lançado no iPhone e no iPad. Nada mais."
+    "lead": "Grátis para começar. Pronto em um minuto."
   },
   "footer": {
-    "text": "O Saluxly é uma ferramenta de leitura para profissionais de saúde. Não é um dispositivo médico e não oferece aconselhamento médico. Dados dos artigos por cortesia da U.S. National Library of Medicine. O Saluxly não é afiliado à NLM, aos NIH ou ao HHS, nem endossado por eles.",
+    "text": "O Saluxly é uma ferramenta de leitura para profissionais de saúde. Não é um dispositivo médico e não oferece aconselhamento médico.",
     "copyright": "© 2026 Saluxly, Inc.",
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
@@ -337,7 +267,7 @@
       },
       {
         "title": "Um artigo não abre",
-        "text": "Artigos marcados com uma página em contorno abrem no PubMed Central ou no site da revista, que pode demorar ou mostrar a própria verificação de segurança. Tente de novo em um minuto ou abra o registro do PubMed nos detalhes do artigo."
+        "text": "Alguns artigos abrem em um site externo, que pode demorar ou mostrar a própria verificação de segurança. Tente de novo em um minuto."
       },
       {
         "title": "Mudar seu idioma, profissão ou especialidades",
